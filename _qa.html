@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>QA harness (temporary, delete before publish)</title>
+<style>html,body{margin:0;background:#ddd}iframe{display:block;border:0}</style></head>
+<body>
+<iframe id="f"></iframe>
+<script>
+var p = new URLSearchParams(location.search);
+var f = document.getElementById('f');
+f.style.width = (p.get('w') || '390') + 'px';
+f.style.height = (p.get('h') || '844') + 'px';
+f.src = p.get('page') || 'index.html';
+window.qaLoad = function (page, w, h) {
+  return new Promise(function (resolve) {
+    f.onload = function () { resolve(f.contentWindow.location.href); };
+    if (w) f.style.width = w + 'px';
+    if (h) f.style.height = h + 'px';
+    f.src = page;
+  });
+};
+</script>
+</body></html>

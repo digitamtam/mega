@@ -1,0 +1,7 @@
+# robots.txt — Mega Launches Estate (demonstration static website)
+# Replace the placeholder domain https://megalaunches.example/ with the live domain before launch.
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://megalaunches.example/sitemap.xml
